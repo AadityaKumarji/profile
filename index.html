@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Aaditya H. Kumarji — computer science, AI, research, data analytics and UI/UX design." />
+  <title>Aaditya H. Kumarji | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121a2e;
+      --surface-2: #18233b;
+      --text: #eef2ff;
+      --muted: #a7b1c8;
+      --accent: #8b9cff;
+      --accent-2: #5eead4;
+      --line: rgba(190, 204, 255, .14);
+      --shadow: 0 18px 60px rgba(0,0,0,.28);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text); background:
+        radial-gradient(circle at 80% 5%, rgba(91,110,255,.18), transparent 28rem),
+        radial-gradient(circle at 0% 40%, rgba(42,211,191,.08), transparent 24rem), var(--bg);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px); background: rgba(11,16,32,.78); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.12rem; }
+    .brand span { color: var(--accent-2); }
+    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; padding: 8px 11px; cursor: pointer; }
+    .hero { padding: 100px 0 82px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 54px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent-2); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: .74rem; }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: currentColor; }
+    h1 { font-size: clamp(2.7rem, 6vw, 5.2rem); line-height: 1.03; letter-spacing: -.065em; margin: 18px 0; }
+    h1 span { color: var(--accent); }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 12px; border: 1px solid var(--line); font-weight: 700; transition: .2s ease; cursor: pointer; }
+    .btn.primary { color: #09111f; background: linear-gradient(135deg, var(--accent-2), #a6f4e8); border: 0; }
+    .btn.secondary { background: rgba(255,255,255,.035); }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .hero-card { position: relative; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(139,156,255,.16), rgba(94,234,212,.05)); border-radius: 28px; padding: 28px; box-shadow: var(--shadow); overflow: hidden; }
+    .hero-card::after { content: "</>"; position: absolute; right: 18px; top: 8px; color: rgba(255,255,255,.07); font-size: 6rem; font-weight: 900; letter-spacing: -.1em; }
+    .avatar { width: 86px; height: 86px; border-radius: 24px; display: grid; place-items: center; background: linear-gradient(135deg, #8b9cff, #5eead4); color: #10172a; font-size: 2rem; font-weight: 900; margin-bottom: 24px; }
+    .hero-card h2 { margin: 0 0 4px; font-size: 1.35rem; }
+    .hero-card .role { color: var(--muted); margin: 0 0 22px; }
+    .quick-facts { display: grid; gap: 12px; position: relative; z-index: 1; }
+    .fact { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 11px; font-size: .9rem; }
+    .fact span:first-child { color: var(--muted); }
+    section { padding: 76px 0; }
+    .section-head { margin-bottom: 30px; max-width: 700px; }
+    .section-kicker { color: var(--accent-2); font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h2.section-title { margin: 8px 0 10px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.05em; line-height: 1.1; }
+    .section-desc { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .panel, .card { background: rgba(18,26,46,.82); border: 1px solid var(--line); border-radius: 20px; padding: 25px; }
+    .panel p { color: var(--muted); margin: 0; }
+    .highlight-list { display: grid; gap: 14px; }
+    .highlight { display: flex; gap: 13px; align-items: flex-start; }
+    .dot { flex: 0 0 9px; height: 9px; border-radius: 50%; background: var(--accent-2); margin-top: 9px; box-shadow: 0 0 18px rgba(94,234,212,.7); }
+    .highlight strong { display: block; }
+    .highlight small { color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { transition: .2s ease; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(139,156,255,.5); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .card h3 { margin: 0 0 7px; font-size: 1.12rem; line-height: 1.35; }
+    .date { color: var(--accent-2); white-space: nowrap; font-size: .78rem; font-weight: 800; }
+    .card p, .card li { color: var(--muted); font-size: .94rem; }
+    .card p { margin: 10px 0 0; }
+    .card ul { padding-left: 19px; margin: 12px 0 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .tag { padding: 5px 10px; border-radius: 999px; background: rgba(139,156,255,.1); border: 1px solid rgba(139,156,255,.17); color: #cbd3ff; font-size: .76rem; }
+    .education { display: grid; gap: 13px; }
+    .edu-item { display: grid; grid-template-columns: 125px 1fr; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .edu-year { color: var(--accent-2); font-weight: 800; font-size: .9rem; }
+    .edu-item h3 { margin: 0; font-size: 1rem; }
+    .edu-item p { color: var(--muted); margin: 3px 0 0; font-size: .92rem; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card h3 { margin: 0 0 13px; font-size: 1rem; }
+    .skill-card .tags { margin-top: 0; }
+    .cert-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .cert { padding: 15px 17px; border: 1px solid var(--line); background: rgba(18,26,46,.65); border-radius: 13px; color: var(--muted); font-size: .91rem; }
+    .cert::before { content: "✦"; color: var(--accent-2); margin-right: 10px; }
+    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+    .contact-card { background: linear-gradient(135deg, rgba(139,156,255,.15), rgba(94,234,212,.07)); border: 1px solid var(--line); border-radius: 22px; padding: 28px; }
+    .contact-links { display: grid; gap: 12px; margin-top: 22px; }
+    .contact-link { display: flex; align-items: center; gap: 12px; color: var(--muted); overflow-wrap: anywhere; }
+    .contact-link b { color: var(--text); min-width: 72px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .86rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 72px; gap: 32px; }
+      .hero-card { max-width: 520px; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 28px, var(--max)); }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 18px 22px 22px; background: #10182b; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .about-grid, .cards, .skill-grid, .cert-list, .contact { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .edu-item { grid-template-columns: 1fr; gap: 3px; }
+      .card-top { display: block; }
+      .date { display: inline-block; margin-top: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">Aaditya<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+        <a href="#education">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <header class="container hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow">Computer Science · Research · Design</div>
+        <h1>Hi, I'm<br><span>Aaditya H.</span><br>Kumarji.</h1>
+        <p>Motivated learner with a passion for technology, research and teaching. I enjoy solving problems and exploring the intersections of artificial intelligence, data analytics and user-centred design.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="btn secondary" href="mailto:aaditya.ahk7@gmail.com">Get in touch</a>
+        </div>
+      </div>
+      <aside class="hero-card reveal" aria-label="Profile summary">
+        <div class="avatar">AK</div>
+        <h2>Aaditya H. Kumarji</h2>
+        <p class="role">Computer Science & Engineering</p>
+        <div class="quick-facts">
+          <div class="fact"><span>Focus</span><strong>AI & Research</strong></div>
+          <div class="fact"><span>Also interested in</span><strong>UI/UX · Analytics</strong></div>
+          <div class="fact"><span>Languages</span><strong>4 languages</strong></div>
+          <div class="fact"><span>Based in</span><strong>India</strong></div>
+        </div>
+      </aside>
+    </header>
+
+    <section id="about">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="section-kicker">01 / About</div>
+          <h2 class="section-title">Curious by nature.<br>Driven by learning.</h2>
+          <p class="section-desc">A snapshot of my background, interests and approach.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I am a motivated learner with a passion for technology, research and teaching, along with strong problem-solving and communication skills. My goal is to contribute my skills, gain experience and continuously improve the work I do.</p>
+          </div>
+          <div class="panel highlight-list">
+            <div class="highlight"><span class="dot"></span><div><strong>Analytical problem-solving</strong><small>Logical thinking and practical experimentation.</small></div></div>
+            <div class="highlight"><span class="dot"></span><div><strong>Continuous learning</strong><small>Quick self-learner with an interest in emerging technologies.</small></div></div>
+            <div class="highlight"><span class="dot"></span><div><strong>Communication & leadership</strong><small>Fluent communication, collaboration and leadership experience.</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="section-kicker">02 / Experience</div>
+          <h2 class="section-title">Where I've learned<br>and contributed.</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-top"><div><h3>Customer Lifecycle Management Intern</h3><strong>Mobile Premier League (MPL), Bengaluru</strong></div><span class="date">Feb – May 2024</span></div>
+            <ul>
+              <li>Worked with CleverTap to understand how MPL connects with users through push notifications, pop-ups, WhatsApp and SMS campaigns for India and USA users.</li>
+              <li>Took ownership of India and USA domains, handling platform experiences and games including Opinio, Rummy, Gin Rummy and Spades.</li>
+              <li>Contributed to projects such as XP Leaderboard and Jackpot for India.</li>
+              <li>Gained hands-on experience with Tableau, Data Studio, CleverTap, ChatGPT, MS Excel and PowerPoint.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-top"><div><h3>UI/UX Design Intern</h3><strong>InternPe</strong></div><span class="date">May – July 2025</span></div>
+            <ul>
+              <li>Completed a two-month internship involving eight distinct weekly projects for real-world applications.</li>
+              <li>Designed application interfaces using Figma.</li>
+              <li>Built practical understanding of user-centred design, wireframing, prototyping, responsive design and visual communication.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="section-kicker">03 / Selected work</div>
+          <h2 class="section-title">Projects that bring<br>ideas to life.</h2>
+          <p class="section-desc">A selection of academic and applied projects.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-top"><h3>Optimizing Cricket Batting Techniques Through Pose Estimation and ML</h3><span class="date">2025</span></div>
+            <p>Integrated human pose estimation and ensemble machine learning to analyse and improve cricket batting technique.</p>
+            <ul>
+              <li>Extracted 17 keypoints from a video dataset containing more than 180 videos for each of five shots: cover drive, flick, late cut, straight drive and sweep.</li>
+              <li>Used MediaPipe for pose estimation.</li>
+              <li>Trained Random Forest, SVM, CNN+LSTM, XGBoost, LightGBM and CatBoost models.</li>
+              <li>Combined XGBoost and LightGBM in an ensemble model, achieving 89% accuracy.</li>
+            </ul>
+            <div class="tags"><span class="tag">MediaPipe</span><span class="tag">Machine Learning</span><span class="tag">XGBoost</span><span class="tag">LightGBM</span><span class="tag">Cricket Analytics</span></div>
+          </article>
+          <article class="card">
+            <div class="card-top"><h3>Face Mask Detection using OpenCV</h3><span class="date">2022</span></div>
+            <p>Developed the concept for a desktop application for face mask detection using OpenCV and Deep Neural Networks.</p>
+            <ul>
+              <li>Applied image processing and analysis techniques using OpenCV.</li>
+              <li>Explored feature extraction from images using deep neural networks such as Convolutional Neural Networks.</li>
+            </ul>
+            <div class="tags"><span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">CNN</span><span class="tag">Computer Vision</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="section-kicker">04 / Education</div>
+          <h2 class="section-title">Academic foundation.</h2>
+        </div>
+        <div class="panel education">
+          <div class="edu-item"><div class="edu-year">2024 – 2026*</div><div><h3>M.Tech, Computer Science & Engineering</h3><p>Amity University, Noida · CGPA: 8.54</p></div></div>
+          <div class="edu-item"><div class="edu-year">2018 – 2022</div><div><h3>B.Tech, Computer Science & Engineering</h3><p>APJ Abdul Kalam Technological University, Kerala · CGPA: 8.23</p></div></div>
+          <div class="edu-item"><div class="edu-year">2017 – 2018</div><div><h3>CBSE Class 12</h3><p>Don Bosco School, New Delhi · 71.40%</p></div></div>
+          <div class="edu-item"><div class="edu-year">2015 – 2016</div><div><h3>CBSE Class 10</h3><p>Don Bosco School, New Delhi · CGPA: 9.0</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="section-kicker">05 / Skills & interests</div>
+          <h2 class="section-title">Tools, technologies<br>and strengths.</h2>
+        </div>
+        <div class="skill-grid">
+          <div class="card skill-card"><h3>Programming languages</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">C</span><span class="tag">C++</span></div></div>
+          <div class="card skill-card"><h3>Tools & technologies</h3><div class="tags"><span class="tag">Jupyter</span><span class="tag">Google Colab</span><span class="tag">VS Code</span><span class="tag">CleverTap</span><span class="tag">Data Studio</span><span class="tag">Jira</span><span class="tag">ChatGPT</span><span class="tag">DeepSeek</span><span class="tag">Gemini</span><span class="tag">Perplexity AI</span></div></div>
+          <div class="card skill-card"><h3>Visualisation & design</h3><div class="tags"><span class="tag">Tableau</span><span class="tag">Figma</span><span class="tag">MS Excel</span><span class="tag">PowerPoint</span></div></div>
+          <div class="card skill-card"><h3>Areas of interest</h3><div class="tags"><span class="tag">Data Analytics</span><span class="tag">Web Development</span><span class="tag">UI/UX</span><span class="tag">AI</span><span class="tag">Software Engineering</span><span class="tag">Teaching</span><span class="tag">Research</span><span class="tag">Cricket Analysis</span><span class="tag">Marketing</span></div></div>
+          <div class="card skill-card"><h3>Soft skills</h3><div class="tags"><span class="tag">Communication</span><span class="tag">Analytical Thinking</span><span class="tag">Quick Learning</span><span class="tag">Leadership</span><span class="tag">Problem Solving</span><span class="tag">Content Creation</span></div></div>
+          <div class="card skill-card"><h3>Languages</h3><div class="tags"><span class="tag">English</span><span class="tag">Hindi</span><span class="tag">Malayalam</span><span class="tag">French</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="section-kicker">06 / Certifications</div>
+          <h2 class="section-title">Learning beyond<br>the classroom.</h2>
+        </div>
+        <div class="cert-list">
+          <div class="cert">ServiceNow Micro-Certification – Welcome to ServiceNow</div>
+          <div class="cert">ServiceNow Administration Fundamentals on Demand (Xanadu)</div>
+          <div class="cert">UI/UX Design in Figma – InternPe</div>
+          <div class="cert">Customer Lifecycle Management Internship – MPL</div>
+          <div class="cert">Architecting with Google Cloud Engine – Google Cloud</div>
+          <div class="cert">MTA: Introduction to Programming using Python – Microsoft Technology Associate</div>
+          <div class="cert">Machine Learning with AI using Python – Knowledge Solutions India</div>
+          <div class="cert">Android Application Development – Kwiklabs Infotech</div>
+          <div class="cert">Cricket Analytics Workshop – Mad About Sports</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="more">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="section-kicker">07 / Beyond work</div>
+          <h2 class="section-title">A little more about me.</h2>
+        </div>
+        <div class="panel">
+          <p>Alongside academics and internships, I have been an NSS Volunteer, worked as an intern for CPHFS, and served as the Class Representative of B.Tech CSE (2018–2022).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container reveal">
+        <div class="section-head">
+          <div class="section-kicker">08 / Contact</div>
+          <h2 class="section-title">Let's connect.</h2>
+          <p class="section-desc">Have an opportunity, collaboration or interesting idea? Feel free to reach out.</p>
+        </div>
+        <div class="contact">
+          <div class="contact-card">
+            <h3>Get in touch</h3>
+            <p style="color:var(--muted)">I'm interested in technology, research, teaching, data analytics and design.</p>
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:aaditya.ahk7@gmail.com"><b>Email</b><span>aaditya.ahk7@gmail.com</span></a>
+              <a class="contact-link" href="tel:+917678562872"><b>Phone</b><span>+91 76785 62872</span></a>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Let's build something meaningful.</h3>
+            <p style="color:var(--muted)">From exploring an AI research idea to designing a thoughtful digital experience, I'm always open to learning, sharing ideas and working on meaningful challenges.</p>
+            <a class="btn primary" style="margin-top:18px" href="mailto:aaditya.ahk7@gmail.com?subject=Hello%20Aaditya">Send an email ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Aaditya H. Kumarji. All rights reserved.</span>
+      <span>Designed with curiosity and code.</span>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Reveal sections as they enter the viewport
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
